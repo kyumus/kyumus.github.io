@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kyumus · Bit-perfect music player for Linux</title>
+  <meta name="description" content="Kyumus is an art-first music player for Linux. It plays the music you own bit-perfect, keeps your library tidy, and rips CDs to verified FLAC. Free and open source.">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#16131a" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#fbf7f4" media="(prefers-color-scheme: light)">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://kyumus.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Kyumus · Bit-perfect music player for Linux">
+  <meta property="og:description" content="An art-first music player for the music you own. Bit-perfect playback, a tidy library, and verified CD ripping.">
+  <meta property="og:url" content="https://kyumus.github.io/">
+  <meta property="og:image" content="https://kyumus.github.io/assets/og-albums.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top" aria-label="Kyumus home">
+        <img src="assets/icon.svg" alt="" width="32" height="32">
+        <span>Kyumus</span>
+      </a>
+      <nav aria-label="Sections">
+        <a href="#playback">Playback</a>
+        <a href="#library">Library</a>
+        <a href="#cd">CD ripping</a>
+        <a href="#download" class="nav-cta">Download</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" id="top">
+      <div class="glow" aria-hidden="true"></div>
+      <div class="wrap hero-inner">
+        <img class="hero-icon" src="assets/icon.svg" alt="" width="112" height="112">
+        <h1>Your music,<br><span class="grad">exactly as it was made.</span></h1>
+        <p class="lede">Kyumus is an art-first music player for Linux. It plays the music you own bit-perfect, keeps your library in order, and rips your CDs to verified FLAC.</p>
+        <div class="actions">
+          <a class="btn primary" href="#download">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>
+            Download for Linux
+          </a>
+          <a class="btn ghost" href="https://github.com/kyumus/Kyumus">
+            <svg viewBox="0 0 24 24" aria-hidden="true" class="fill"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.4-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+            Source on GitHub
+          </a>
+        </div>
+        <p class="meta">Version 1.0 · Free and open source (GPL-3.0) · Flatpak for any Linux distribution</p>
+      </div>
+      <div class="wrap">
+        <figure class="shot hero-shot">
+          <img src="assets/albums.webp" alt="Kyumus showing a grid of album covers, with a player bar at the bottom" width="1200" height="800" fetchpriority="high">
+        </figure>
+      </div>
+    </section>
+
+    <!-- Bit-perfect -->
+    <section class="section" id="playback">
+      <div class="wrap split">
+        <div class="copy">
+          <p class="eyebrow">Playback</p>
+          <h2>Bit-perfect, and it shows you.</h2>
+          <p>In bit-perfect mode, Kyumus takes your DAC for itself and sends every sample untouched: no resampling, no volume scaling, no mixing with other sounds. The signal path readout reads the format back from the hardware, so you can see that nothing changed on the way.</p>
+          <ul class="ticks">
+            <li><strong>Three output modes.</strong> Bit-perfect; rate-matched, where your DAC follows each album’s sample rate while other apps can still play; or standard, for everyday listening.</li>
+            <li><strong>Gapless,</strong> so live albums and DJ mixes flow as they should.</li>
+            <li><strong>Loudness that respects the master.</strong> EBU R128 analysis and ReplayGain, used only when you want them.</li>
+          </ul>
+        </div>
+        <div class="card path" role="img" aria-label="Signal path: a 24-bit 96 kHz FLAC file goes to the sound card through ALSA with exclusive access, and the device reports 24-bit 96 kHz. Bit-perfect.">
+          <div class="path-head">
+            <span>Signal path</span>
+            <span class="pill ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Bit-perfect</span>
+          </div>
+          <ol class="steps">
+            <li><span class="step-name">File</span><span class="step-val">FLAC · 24-bit · 96 kHz</span></li>
+            <li><span class="step-name">Decoded</span><span class="step-val">24-bit · 96 kHz</span></li>
+            <li><span class="step-name">Output</span><span class="step-val">ALSA · exclusive</span></li>
+            <li><span class="step-name">Device reports</span><span class="step-val strong">24-bit · 96 kHz</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Art first -->
+    <section class="section art">
+      <div class="wrap">
+        <div class="center-copy">
+          <p class="eyebrow">Art first</p>
+          <h2>Every album looks like its cover.</h2>
+          <p>Album pages and the now-playing view take their colours from the artwork, so each record keeps its character. Lyrics scroll in time, from the file, an <code>.lrc</code> beside it, or LRCLIB if you ask.</p>
+        </div>
+        <div class="pair">
+          <figure class="shot">
+            <img src="assets/album.webp" alt="An album page tinted in the warm browns of its sunburst cover, with a track list" width="1200" height="800" loading="lazy">
+          </figure>
+          <figure class="shot">
+            <img src="assets/now-playing.webp" alt="The now-playing view with large cover art and synced lyrics" width="1200" height="800" loading="lazy">
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Library features -->
+    <section class="section" id="library">
+      <div class="wrap">
+        <div class="center-copy">
+          <p class="eyebrow">Library</p>
+          <h2>A library that takes care of itself.</h2>
+          <p>Point Kyumus at your music folder. It reads your tags, groups albums properly, and keeps up as files change on disk.</p>
+        </div>
+        <div class="grid">
+          <article class="feature">
+            <div class="ficon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/></svg></div>
+            <h3>Albums, artists, composers</h3>
+            <p>Browse by album, artist, composer, work or genre. Classical music is handled properly, with works and movements.</p>
+          </article>
+          <article class="feature">
+            <div class="ficon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="12" height="12" rx="2"/><path d="M8 20h11a2 2 0 0 0 2-2V8"/></svg></div>
+            <h3>Every copy together</h3>
+            <p>A CD rip, a hi-res download and an old MP3 of the same album sit on one page. Kyumus plays the best one.</p>
+          </article>
+          <article class="feature">
+            <div class="ficon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></div>
+            <h3>Imports you can undo</h3>
+            <p>Import Qobuz purchase zips and folders, rename with templates, edit tags and covers. Every change is recorded, and Undo puts it back.</p>
+          </article>
+          <article class="feature">
+            <div class="ficon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M4 12h10M4 18h6"/><path d="m16 15 2.5 2.5L22 13"/></svg></div>
+            <h3>Playlists that fill themselves</h3>
+            <p>Make playlists by hand, or smart playlists like “Hi-res added this month”. M3U files go in and out.</p>
+          </article>
+          <article class="feature">
+            <div class="ficon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></div>
+            <h3>Find anything as you type</h3>
+            <p>Search across artists, albums and tracks at once, with every match a click away.</p>
+          </article>
+          <article class="feature">
+            <div class="ficon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+            <h3>Private by default</h3>
+            <p>No accounts, no tracking, no cloud. Online lookups for CDs and lyrics happen only if you switch them on.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CD ripping -->
+    <section class="section" id="cd">
+      <div class="wrap split reverse">
+        <div class="copy">
+          <p class="eyebrow">CD ripping</p>
+          <h2>Rip once. Know it’s perfect.</h2>
+          <p>Kyumus reads each track securely, corrects for your drive’s offset, and checks the result against AccurateRip: a database of how thousands of other people’s copies of the same disc came out. A match means your rip is exact.</p>
+          <ul class="ticks">
+            <li><strong>Everything about the release,</strong> from MusicBrainz: label, catalogue number, barcode, credits and ISRCs. Rare and old discs keep their details.</li>
+            <li><strong>A complete archive:</strong> FLAC, a rip log, a cue sheet, the cover and the booklet scans.</li>
+            <li><strong>Rip in the background</strong> and keep listening while it works.</li>
+          </ul>
+        </div>
+        <div class="card rip" role="img" aria-label="A finished rip: every track matched AccurateRip with high confidence.">
+          <div class="rip-head">
+            <div class="mini-cover" aria-hidden="true"></div>
+            <div>
+              <div class="rip-title">Ripped</div>
+              <div class="rip-sub">Every track is a verified copy of the disc.</div>
+            </div>
+          </div>
+          <ol class="tracks">
+            <li><span>1. Saffron Hours</span><span class="ok-text">Accurate · 37</span></li>
+            <li><span>2. Slow Gold</span><span class="ok-text">Accurate · 37</span></li>
+            <li><span>3. Hold the Door</span><span class="ok-text">Accurate · 36</span></li>
+            <li><span>4. Marigold</span><span class="ok-text">Accurate · 37</span></li>
+            <li><span>5. Evening Kind</span><span class="ok-text">Accurate · 37</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery -->
+    <section class="section gallery-section">
+      <div class="wrap">
+        <div class="pair">
+          <figure class="shot">
+            <img src="assets/playlist.webp" alt="A playlist page" width="1200" height="800" loading="lazy">
+            <figcaption>Playlists and smart playlists</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="assets/album-light.webp" alt="An album page in the light style" width="1200" height="800" loading="lazy">
+            <figcaption>Light and dark, following your desktop</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download -->
+    <section class="section download" id="download">
+      <div class="glow small" aria-hidden="true"></div>
+      <div class="wrap">
+        <div class="center-copy">
+          <p class="eyebrow">Download</p>
+          <h2>Get Kyumus 1.0</h2>
+          <p>For any 64-bit Linux distribution with <a href="https://flatpak.org/setup/">Flatpak</a>. Flatpak fetches the GNOME runtime from Flathub if you don’t already have it.</p>
+        </div>
+        <div class="dl-card card">
+          <a class="btn primary big" href="https://github.com/kyumus/Kyumus/releases/download/v1.0.0/Kyumus-1.0.0-x86_64.flatpak">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>
+            Kyumus-1.0.0-x86_64.flatpak <span class="size">5 MB</span>
+          </a>
+          <p class="hint">Then install and run it:</p>
+          <div class="code">
+            <pre><code id="cmd-install">flatpak install --user Kyumus-1.0.0-x86_64.flatpak
+flatpak run io.github.kyumus.Kyumus</code></pre>
+            <button class="copy-btn" type="button" data-copy="cmd-install" aria-label="Copy commands">Copy</button>
+          </div>
+          <p class="hint small">Check the download with its <a href="https://github.com/kyumus/Kyumus/releases/download/v1.0.0/Kyumus-1.0.0-x86_64.flatpak.sha256">SHA-256 checksum</a>. Other releases and notes are on the <a href="https://github.com/kyumus/Kyumus/releases">releases page</a>.</p>
+        </div>
+        <details class="source">
+          <summary>Build from source</summary>
+          <p>Kyumus is written in Rust with GTK4 and libadwaita. To build the Flatpak yourself:</p>
+          <div class="code">
+            <pre><code id="cmd-source">git clone https://github.com/kyumus/Kyumus.git
+cd Kyumus
+flatpak-builder --force-clean --user --install build-dir build-aux/io.github.kyumus.Kyumus.json</code></pre>
+            <button class="copy-btn" type="button" data-copy="cmd-source" aria-label="Copy commands">Copy</button>
+          </div>
+          <p>Or run it with Cargo; the <a href="https://github.com/kyumus/Kyumus#readme">README</a> lists the libraries it needs and the command-line tools.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div class="brand small">
+        <img src="assets/icon.svg" alt="" width="24" height="24">
+        <span>Kyumus</span>
+      </div>
+      <p>Free software under the <a href="https://github.com/kyumus/Kyumus/blob/main/LICENSE">GNU GPL, version 3 or later</a>. <a href="https://github.com/kyumus/Kyumus">Source</a> · <a href="https://github.com/kyumus/Kyumus/issues">Report a problem</a></p>
+      <p class="fine">Kyumus is an independent project, not affiliated with or endorsed by Qobuz. Albums shown are made up for the screenshots.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Copy buttons for the command blocks.
+    document.querySelectorAll('button.copy-btn').forEach((b) => {
+      b.addEventListener('click', async () => {
+        const text = document.getElementById(b.dataset.copy).textContent;
+        try {
+          await navigator.clipboard.writeText(text);
+          b.textContent = 'Copied';
+        } catch {
+          b.textContent = 'Select and copy';
+        }
+        setTimeout(() => { b.textContent = 'Copy'; }, 1800);
+      });
+    });
+  </script>
+</body>
+</html>
