@@ -211,18 +211,28 @@
           <p>For any 64-bit Linux distribution with <a href="https://flatpak.org/setup/">Flatpak</a>. Flatpak fetches the GNOME runtime from Flathub if you don’t already have it.</p>
         </div>
         <div class="dl-card card">
-          <a class="btn primary big" href="https://github.com/kyumus/Kyumus/releases/download/v1.0.1/Kyumus-1.0.1-x86_64.flatpak">
+          <a class="btn primary big" href="kyumus.flatpakref">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>
-            Kyumus-1.0.1-x86_64.flatpak <span class="size">5 MB</span>
+            Install Kyumus
           </a>
-          <p class="hint">Then install and run it:</p>
+          <p class="hint">Opens in GNOME Software or KDE Discover, and keeps Kyumus up to date. Or from a terminal:</p>
           <div class="code">
-            <pre><code id="cmd-install">flatpak install --user Kyumus-1.0.1-x86_64.flatpak
-flatpak run io.github.kyumus.Kyumus</code></pre>
-            <button class="copy-btn" type="button" data-copy="cmd-install" aria-label="Copy commands">Copy</button>
+            <pre><code id="cmd-install">flatpak install --user https://kyumus.app/kyumus.flatpakref</code></pre>
+            <button class="copy-btn" type="button" data-copy="cmd-install" aria-label="Copy command">Copy</button>
           </div>
-          <p class="hint small">Check the download with its <a href="https://github.com/kyumus/Kyumus/releases/download/v1.0.1/Kyumus-1.0.1-x86_64.flatpak.sha256">SHA-256 checksum</a>. Other releases and notes are on the <a href="https://github.com/kyumus/Kyumus/releases">releases page</a>.</p>
+          <p class="hint small">Updates come from the Kyumus repository at <code>kyumus.app/repo</code>, signed with the key <code>4C16 AA66 … C2B8 E182</code>.</p>
         </div>
+        <details class="source">
+          <summary>Download a single file instead</summary>
+          <p>Kyumus as one file. Installing it also sets up updates from the Kyumus repository.</p>
+          <p><a href="https://github.com/kyumus/Kyumus/releases/download/v1.0.1/Kyumus-1.0.1-x86_64.flatpak">Kyumus-1.0.1-x86_64.flatpak</a> (5 MB, <a href="https://github.com/kyumus/Kyumus/releases/download/v1.0.1/Kyumus-1.0.1-x86_64.flatpak.sha256">SHA-256 checksum</a>)</p>
+          <div class="code">
+            <pre><code id="cmd-bundle">flatpak install --user Kyumus-1.0.1-x86_64.flatpak
+flatpak run io.github.kyumus.Kyumus</code></pre>
+            <button class="copy-btn" type="button" data-copy="cmd-bundle" aria-label="Copy commands">Copy</button>
+          </div>
+          <p>Other releases and their notes are on the <a href="https://github.com/kyumus/Kyumus/releases">releases page</a>.</p>
+        </details>
         <details class="source">
           <summary>Build from source</summary>
           <p>Kyumus is written in Rust with GTK4 and libadwaita. To build the Flatpak yourself:</p>
