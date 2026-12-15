@@ -27,4 +27,4 @@ FORM: Impeccable's pick, CD booklet (grounded list position 1); user steer: repl
 
 FINISH: "unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance"
 
-Signature interaction: on the Playback spread, a three-way output-mode switch over a fixed signal-path table; columns never move, only values change, and EQ/character rows read "unavailable" outside Standard. Motion: the disc settles into the tray once on load; the spectrum waterfall runs only in view and stops under reduced motion.
+Signature interaction: on the Playback spread, a three-way output-mode switch over a fixed signal-path table; columns never move, only values change, and EQ/character rows read "unavailable" outside Standard. Motion: the disc settles into the tray once on load; the sideways spectrum runs only in view and stops under reduced motion.

@@ -164,12 +164,14 @@
           </figure>
 
           <figure class="plate plate-dark">
-            <div class="spec-wrap">
-              <canvas class="spectrum" width="520" height="260" role="img" aria-label="An illustration of the Spectrum pane: a waterfall of frequencies from 20 Hz to 20 kHz, newest at the top, in the warm browns and gold of a cover."></canvas>
-              <button class="spec-toggle" type="button" aria-label="Pause the spectrum animation">Pause</button>
+            <div class="spec-frame">
+              <div class="spec-axis" aria-hidden="true"><span>20 kHz</span><span>2k</span><span>200</span><span>20 Hz</span></div>
+              <div class="spec-wrap">
+                <canvas class="spectrum" width="520" height="260" role="img" aria-label="An illustration of the Spectrum pane: frequencies from 20 Hz at the bottom to 20 kHz at the top, scrolling in from the right, in the warm browns and gold of a cover."></canvas>
+                <button class="spec-toggle" type="button" aria-label="Pause the spectrum animation">Pause</button>
+              </div>
             </div>
-            <div class="spec-axis" aria-hidden="true"><span>20 Hz</span><span>200</span><span>2k</span><span>20 kHz</span></div>
-            <figcaption><b>Spectrum.</b> New in 1.3: a waterfall of what’s playing, 20 Hz to 20 kHz, newest at the top, in the colours of the cover. Drawn here in your browser as an illustration.</figcaption>
+            <figcaption><b>Spectrum.</b> New in 1.3: what’s playing, 20 Hz to 20 kHz from bottom to top, scrolling in from the right, in the colours of the cover. Click it in the app to have it fall from the top instead. Drawn here in your browser as an illustration.</figcaption>
           </figure>
         </div>
 
@@ -349,8 +351,9 @@ flatpak-builder --force-clean --user --install build-dir build-aux/io.github.kyu
       document.getElementById('mode-said').textContent = said[e.target.value];
     });
 
-    // Spectrum illustration: a waterfall drawn from a made-up song.
-    // Frequency runs across on a log scale, newest rows at the top.
+    // Spectrum illustration: drawn from a made-up song, as the app's
+    // default sideways layout. Frequency runs up on a log scale; each
+    // new column enters at the right and the picture scrolls left.
     (() => {
       const cv = document.querySelector('.spectrum');
       const cx = cv.getContext('2d');
@@ -358,7 +361,7 @@ flatpak-builder --force-clean --user --install build-dir build-aux/io.github.kyu
       const img = cx.createImageData(W, H);
       const bg = [29, 26, 31], tint = [168, 88, 42], hot = [243, 220, 124];
       const notes = [[110, 138.6, 164.8], [98, 123.5, 146.8], [82.4, 103.8, 123.5], [92.5, 116.5, 138.6]];
-      const fx = (x) => 20 * Math.pow(1000, x / (W - 1));
+      const fy = (y) => 20 * Math.pow(1000, (H - 1 - y) / (H - 1));
       const colour = (v) => {
         v = Math.max(0, Math.min(1, v));
         const a = v < 0.75 ? v / 0.75 : 1, b = v < 0.75 ? 0 : (v - 0.75) / 0.25;
@@ -366,33 +369,34 @@ flatpak-builder --force-clean --user --install build-dir build-aux/io.github.kyu
       };
       let t = 0;
       const row = () => {
-        const out = new Float32Array(W);
+        const out = new Float32Array(H);
         const chord = notes[Math.floor(t / 2) % notes.length];
         const beat = t % 0.5, kick = Math.exp(-beat * 14), hat = Math.exp(-((t + 0.25) % 0.5) * 30);
-        for (let x = 0; x < W; x++) {
-          const f = fx(x), lf = Math.log2(f);
-          let v = 0.58 - 0.055 * Math.max(0, lf - 7) + 0.05 * Math.sin(x * 0.7 + t * 9) * Math.random();
+        for (let y = 0; y < H; y++) {
+          const f = fy(y), lf = Math.log2(f);
+          let v = 0.58 - 0.055 * Math.max(0, lf - 7) + 0.05 * Math.sin(y * 0.7 + t * 9) * Math.random();
           for (const n of chord) for (let h = 1; h <= 8; h++) {
             const d = lf - Math.log2(n * h);
             v += (0.42 / h) * Math.exp(-d * d * 900);
           }
           v += kick * 0.45 * Math.exp(-Math.pow((lf - 5.8) / 0.6, 2));
           v += hat * 0.35 * Math.exp(-Math.pow((lf - 13.2) / 0.7, 2));
-          out[x] = v + (Math.random() - 0.5) * 0.06;
+          out[y] = v + (Math.random() - 0.5) * 0.06;
         }
         t += 1 / ROWS_PER_SEC;
         return out;
       };
       const push = () => {
-        img.data.copyWithin(W * 4, 0, (H - 1) * W * 4);
         const r = row();
-        for (let x = 0; x < W; x++) {
-          const c = colour(r[x]);
-          const i = x * 4;
+        for (let y = 0; y < H; y++) {
+          const start = y * W * 4;
+          img.data.copyWithin(start, start + 4, start + W * 4);
+          const c = colour(r[y]);
+          const i = start + (W - 1) * 4;
           img.data[i] = c[0]; img.data[i + 1] = c[1]; img.data[i + 2] = c[2]; img.data[i + 3] = 255;
         }
       };
-      for (let i = 0; i < H; i++) push();
+      for (let i = 0; i < W; i++) push();
       cx.putImageData(img, 0, 0);
       // Runs only while in view and not paused; starts paused for reduced motion.
       const btn = document.querySelector('.spec-toggle');

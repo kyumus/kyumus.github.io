@@ -256,6 +256,7 @@ h2 {
   font-size: 12.5px; line-height: 1.7; padding: 0 10px; border-radius: 999px; margin: 4px 2px 0 0; white-space: nowrap;
 }
 .spectrum { width: 100%; height: auto; display: block; aspect-ratio: 2; background: #1d1a1f; image-rendering: auto; }
+.spec-frame { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px; }
 .spec-wrap { position: relative; }
 .spec-toggle {
   position: absolute; top: 10px; right: 10px; font: 600 13px var(--sans);
@@ -264,7 +265,7 @@ h2 {
 }
 .spec-toggle:hover { background: var(--plum); }
 .spec-toggle:focus-visible { outline-color: var(--paper-hi); }
-.spec-axis { display: flex; justify-content: space-between; font-family: var(--type); font-size: 12px; color: var(--ink-soft); margin-top: 6px; }
+.spec-axis { display: flex; flex-direction: column; justify-content: space-between; text-align: right; line-height: 1; font-family: var(--type); font-size: 12px; color: var(--ink-soft); }
 .characters { display: grid; gap: 14px; }
 .characters div { display: grid; grid-template-columns: 5.5em 1fr; gap: 16px; border-top: 1px solid var(--rule); padding-top: 12px; }
 .characters dt { font-weight: 800; font-size: 22px; line-height: 1.1; }
