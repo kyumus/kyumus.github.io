@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-15T12:30:00Z",
+  "title": "Design System: Kyumus",
+  "extensions": {
+    "colorMeta": {
+      "plum": { "role": "primary", "displayName": "Plum", "canonical": "#5a2a4f", "tonalRamp": ["#26101f", "#3d1a33", "#5a2a4f", "#7a4069", "#9a6189", "#bb8aab", "#dbb9d0", "#f3e6ee"] },
+      "booklet-paper": { "role": "neutral", "displayName": "Booklet Paper", "canonical": "#e9e4da", "tonalRamp": ["#28241e", "#45403a", "#66605a", "#8a847c", "#b0a99f", "#cfc8bc", "#e9e4da", "#f7f4ee"] },
+      "desk": { "role": "neutral", "displayName": "Desk", "canonical": "#1f1b22" },
+      "ink": { "role": "neutral", "displayName": "Ink", "canonical": "#1d1a1f" },
+      "stamp-red": { "role": "tertiary", "displayName": "Stamp Red", "canonical": "#c4302b" },
+      "label-blue": { "role": "tertiary", "displayName": "Label Blue", "canonical": "#2a4a96" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "The first spread's headline only." },
+      "headline": { "displayName": "Headline", "purpose": "One per spread." },
+      "body": { "displayName": "Body", "purpose": "Liner text." },
+      "label": { "displayName": "Credits label", "purpose": "Term column of credits lists." },
+      "typed": { "displayName": "Typed", "purpose": "Etched codes, readouts, logs and commands." }
+    },
+    "shadows": [
+      { "name": "spread", "value": "0 2px 3px rgb(0 0 0 / 0.35), 0 28px 50px -24px rgb(0 0 0 / 0.75)", "purpose": "A spread lying on the desk." },
+      { "name": "slip", "value": "0 1px 2px rgb(60 40 30 / 0.25), 0 14px 26px -18px rgb(60 40 30 / 0.6)", "purpose": "A sheet laid on a page." }
+    ],
+    "motion": [
+      { "name": "ease-out-expo", "value": "cubic-bezier(.16,1,.3,1)", "purpose": "The disc settling into the tray (1.3s, once) and readout values dropping in (0.32s)." }
+    ],
+    "breakpoints": [
+      { "name": "spread-free", "value": "1100px" },
+      { "name": "stacked", "value": "860px" }
+    ]
+  },
+  "components": [
+    { "name": "Install Button", "kind": "button", "refersTo": "button-primary", "description": "The one primary action: install via the flatpakref.",
+      "html": "<a class=\"ds-btn\" href=\"#\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3v12m0 0-5-5m5 5 5-5M4 21h16\"/></svg>Install Kyumus</a>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;gap:10px;background:#5a2a4f;color:#f4f0e8;text-decoration:none;font:700 18px 'Bricolage Grotesque',system-ui,sans-serif;padding:15px 26px 15px 22px;border-radius:999px;box-shadow:0 1px 2px rgb(0 0 0/.25),0 10px 18px -10px rgb(60 20 50/.8);transition:background-color .2s,transform .2s cubic-bezier(.16,1,.3,1)}.ds-btn:hover{background:#6e3561;transform:translateY(-1px)}.ds-btn:active{transform:translateY(1px)}.ds-btn:focus-visible{outline:3px solid #5a2a4f;outline-offset:3px}.ds-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}" },
+    { "name": "Output Mode Switch", "kind": "custom", "refersTo": "mode-switch-selected", "description": "Three-way switch above the signal path readout.",
+      "html": "<fieldset class=\"ds-modes\"><label class=\"on\"><input type=\"radio\" name=\"m\" checked> Bit-perfect</label><label><input type=\"radio\" name=\"m\"> Rate-matched</label><label><input type=\"radio\" name=\"m\"> Standard</label></fieldset>",
+      "css": ".ds-modes{display:flex;border:1.5px solid #1d1a1f;border-radius:999px;padding:0;margin:0;width:fit-content;font:600 14.5px 'Bricolage Grotesque',system-ui,sans-serif}.ds-modes label{position:relative;padding:7px 15px;border-radius:999px;cursor:pointer;color:#1d1a1f}.ds-modes input{position:absolute;opacity:0;inset:0;margin:0}.ds-modes label:has(input:checked){background:#1d1a1f;color:#f4f0e8}.ds-modes label:has(input:focus-visible){outline:3px solid #5a2a4f;outline-offset:2px}" },
+    { "name": "Stamp", "kind": "chip", "description": "Proof mark: only for something checked and correct.",
+      "html": "<span class=\"ds-stamp\">Bit-perfect</span>",
+      "css": ".ds-stamp{display:inline-block;color:#c4302b;border:3px solid #c4302b;font:800 17px 'Bricolage Grotesque',system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;padding:3px 12px;transform:rotate(-4deg)}" },
+    { "name": "Credits List", "kind": "custom", "description": "Liner-note style list of features.",
+      "html": "<dl class=\"ds-credits\"><dt>Gapless</dt><dd>Live albums and DJ mixes flow as they should.</dd><dt>Loudness</dt><dd>EBU R128 and ReplayGain, only when you want them.</dd></dl>",
+      "css": ".ds-credits{display:grid;grid-template-columns:max-content 1fr;gap:10px 22px;font:400 15.5px/1.55 'Bricolage Grotesque',system-ui,sans-serif;background:#e9e4da;padding:20px}.ds-credits dt{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#5a2a4f;padding-top:3px}.ds-credits dd{margin:0;color:#4a4350;padding-bottom:10px;border-bottom:1px solid #c9c0b1}" },
+    { "name": "Code Block", "kind": "custom", "refersTo": "code-block", "description": "A command with a Copy pill beside it.",
+      "html": "<div class=\"ds-code\"><pre><code>flatpak install --user https://kyumus.app/kyumus.flatpakref</code></pre><button type=\"button\">Copy</button></div>",
+      "css": ".ds-code{display:flex;align-items:flex-start;gap:8px;background:#1d1a1f;border-radius:8px;padding-right:9px}.ds-code pre{flex:1;min-width:0;margin:0;padding:15px 4px 15px 18px;overflow-x:auto;color:#f4f0e8;font:400 14.5px/1.6 'Courier Prime',ui-monospace,monospace}.ds-code button{flex:none;margin-top:10px;font:600 13px 'Bricolage Grotesque',system-ui,sans-serif;background:#3a3440;color:#f4f0e8;border:0;border-radius:999px;padding:6px 14px;cursor:pointer}.ds-code button:hover{background:#5a2a4f}.ds-code button:focus-visible{outline:3px solid #f4f0e8;outline-offset:3px}" }
+  ],
+  "narrative": {
+    "northStar": "The opened CD case",
+    "overview": "The site is the booklet of a CD case, opened on a desk in the evening and read spread by spread. Paper pages carry the words; the dark case, tray and spine carry the navigation and the disc. Everything a visitor reads is set like liner notes: plain, confident type, credits in small capitals, facts typed like a rip log.\n\nThe world exists to prove one thing: Kyumus delivers music untouched and shows you. So proof is printed or stamped onto the object itself (the signal path etched in the disc's inner ring, Bit-perfect and Verified stamped in red), never floated as a badge. It rejects the dark SaaS product page: no glow behind the hero, no gradient text, no eyebrow labels, no grid of icon cards.",
+    "keyCharacteristics": [
+      "Two square-ish pages meeting at a shaded gutter; content never crosses the fold.",
+      "A dark vertical spine as navigation on wide screens, lying flat as a top bar on phones.",
+      "Two families only: Bricolage Grotesque for everything set, Courier Prime only for etched codes, logs, readouts and commands.",
+      "Real screenshots printed in the booklet like photographs; illustrations labelled as examples."
+    ],
+    "rules": [
+      { "name": "The Two Inks Rule", "body": "Stamp Red (#c4302b) marks only something checked and correct (Bit-perfect, Verified). Label Blue (#2a4a96) appears only on the disc label. Neither is ever decoration, a link or a button.", "section": "colors" }
+    ],
+    "dos": [
+      "Do put every claim beside its evidence: a format, a number, a file, or a labelled example.",
+      "Do label illustrations and demo data as examples where a visitor could take them as real.",
+      "Do keep new content on a page of a spread or on a new spread below; the back tray card ends the page.",
+      "Do use Courier Prime only for codes, data, logs and commands."
+    ],
+    "donts": [
+      "Don't use eyebrow labels above headings, gradient text, glows, or grids of icon cards.",
+      "Don't use Stamp Red or Label Blue for anything but proof and the disc label.",
+      "Don't let content cross the fold between two pages.",
+      "Don't load fonts, scripts or images from other sites."
+    ]
+  }
+}
