@@ -131,7 +131,8 @@
               <tr><th scope="row">Device reports</th><td class="strong"><span class="m-bp">24-bit · 96 kHz</span><span class="m-rm">24-bit · 96 kHz</span><span class="m-st">48 kHz, the desktop’s rate</span></td></tr>
             </tbody>
           </table>
-          <p class="verdict" aria-live="polite"><span class="m-bp stamp">Bit-perfect</span><span class="m-rm stamp">Bit-perfect</span><span class="m-st stamp stamp-ink">Changed on the way</span></p>
+          <p class="sr-only" aria-live="polite" id="mode-said"></p>
+          <p class="verdict"><span class="m-bp stamp">Bit-perfect</span><span class="m-rm stamp">Bit-perfect</span><span class="m-st stamp stamp-ink">Changed on the way</span></p>
         </div>
         <p class="aside">An example of the readout Kyumus shows under the player. Switch modes to see what changes.</p>
         <p class="folio" aria-hidden="true">3<span></span></p>
@@ -163,7 +164,10 @@
           </figure>
 
           <figure class="plate plate-dark">
-            <canvas class="spectrum" width="520" height="260" role="img" aria-label="An illustration of the Spectrum pane: a waterfall of frequencies from 20 Hz to 20 kHz, newest at the top, in the warm browns and gold of a cover."></canvas>
+            <div class="spec-wrap">
+              <canvas class="spectrum" width="520" height="260" role="img" aria-label="An illustration of the Spectrum pane: a waterfall of frequencies from 20 Hz to 20 kHz, newest at the top, in the warm browns and gold of a cover."></canvas>
+              <button class="spec-toggle" type="button" aria-label="Pause the spectrum animation">Pause</button>
+            </div>
             <div class="spec-axis" aria-hidden="true"><span>20 Hz</span><span>200</span><span>2k</span><span>20 kHz</span></div>
             <figcaption><b>Spectrum.</b> New in 1.3: a waterfall of what’s playing, 20 Hz to 20 kHz, newest at the top, in the colours of the cover. Drawn here in your browser as an illustration.</figcaption>
           </figure>
@@ -277,7 +281,7 @@
           </a>
           <p class="hint">Opens in GNOME Software or KDE Discover, and keeps Kyumus up to date. Or from a terminal:</p>
           <div class="code">
-            <pre><code id="cmd-install">flatpak install --user https://kyumus.app/kyumus.flatpakref</code></pre>
+            <pre tabindex="0" role="region" aria-label="Install command"><code id="cmd-install">flatpak install --user https://kyumus.app/kyumus.flatpakref</code></pre>
             <button class="copy-btn" type="button" data-copy="cmd-install" aria-label="Copy the install command">Copy</button>
           </div>
           <p class="hint">Updates come from the Kyumus repository at <code>kyumus.app/repo</code>, signed with the key <code>4C16 AA66 … C2B8 E182</code>.</p>
@@ -289,7 +293,7 @@
             <p>Kyumus as one file. Installing it also sets up updates from the Kyumus repository.</p>
             <p><a href="https://github.com/kyumus/Kyumus/releases/download/v1.3.1/Kyumus-1.3.1-x86_64.flatpak">Kyumus-1.3.1-x86_64.flatpak</a> (5.4 MB, <a href="https://github.com/kyumus/Kyumus/releases/download/v1.3.1/Kyumus-1.3.1-x86_64.flatpak.sha256">SHA-256 checksum</a>)</p>
             <div class="code">
-              <pre><code id="cmd-bundle">flatpak install --user Kyumus-1.3.1-x86_64.flatpak
+              <pre tabindex="0" role="region" aria-label="Single-file install commands"><code id="cmd-bundle">flatpak install --user Kyumus-1.3.1-x86_64.flatpak
 flatpak run io.github.kyumus.Kyumus</code></pre>
               <button class="copy-btn" type="button" data-copy="cmd-bundle" aria-label="Copy the single-file commands">Copy</button>
             </div>
@@ -299,7 +303,7 @@ flatpak run io.github.kyumus.Kyumus</code></pre>
             <summary>Build from source</summary>
             <p>Kyumus is written in Rust with GTK4 and libadwaita. To build the Flatpak yourself:</p>
             <div class="code">
-              <pre><code id="cmd-source">git clone https://github.com/kyumus/Kyumus.git
+              <pre tabindex="0" role="region" aria-label="Build commands"><code id="cmd-source">git clone https://github.com/kyumus/Kyumus.git
 cd Kyumus
 flatpak-builder --force-clean --user --install build-dir build-aux/io.github.kyumus.Kyumus.json</code></pre>
               <button class="copy-btn" type="button" data-copy="cmd-source" aria-label="Copy the build commands">Copy</button>
@@ -334,8 +338,15 @@ flatpak-builder --force-clean --user --install build-dir build-aux/io.github.kyu
 
     // Output mode switch: only the values change.
     const readout = document.querySelector('.readout');
+    const said = {
+      bp: 'Bit-perfect: ALSA, exclusive. Equaliser and character unavailable. Device reports 24-bit, 96 kHz. Bit-perfect.',
+      rm: 'Rate-matched: PipeWire, rate follows the album. Equaliser and character unavailable. Device reports 24-bit, 96 kHz. Bit-perfect.',
+      st: 'Standard: desktop default, resampled. Equaliser and character available. Device reports 48 kHz, the desktop’s rate. Changed on the way.',
+    };
     readout.addEventListener('change', (e) => {
-      if (e.target.name === 'mode') readout.dataset.mode = e.target.value;
+      if (e.target.name !== 'mode') return;
+      readout.dataset.mode = e.target.value;
+      document.getElementById('mode-said').textContent = said[e.target.value];
     });
 
     // Spectrum illustration: a waterfall drawn from a made-up song.
@@ -383,19 +394,26 @@ flatpak-builder --force-clean --user --install build-dir build-aux/io.github.kyu
       };
       for (let i = 0; i < H; i++) push();
       cx.putImageData(img, 0, 0);
-      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      let running = false, last = 0, due = 0;
+      // Runs only while in view and not paused; starts paused for reduced motion.
+      const btn = document.querySelector('.spec-toggle');
+      let inView = false, paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let raf = 0, last = 0, due = 0;
       const frame = (now) => {
-        if (!running) return;
         due += Math.min(0.1, (now - last) / 1000) * ROWS_PER_SEC; last = now;
         while (due >= 1) { push(); due -= 1; }
         cx.putImageData(img, 0, 0);
-        requestAnimationFrame(frame);
+        raf = requestAnimationFrame(frame);
       };
-      new IntersectionObserver(([e]) => {
-        running = e.isIntersecting;
-        if (running) { last = performance.now(); requestAnimationFrame(frame); }
-      }).observe(cv);
+      const update = () => {
+        const go = inView && !paused;
+        if (go && !raf) { last = performance.now(); raf = requestAnimationFrame(frame); }
+        if (!go && raf) { cancelAnimationFrame(raf); raf = 0; }
+        btn.textContent = paused ? 'Play' : 'Pause';
+        btn.setAttribute('aria-label', (paused ? 'Play' : 'Pause') + ' the spectrum animation');
+      };
+      btn.addEventListener('click', () => { paused = !paused; update(); });
+      new IntersectionObserver(([e]) => { inView = e.isIntersecting; update(); }).observe(cv);
+      update();
     })();
   </script>
 </body>
